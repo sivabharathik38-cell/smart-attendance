@@ -1,0 +1,62 @@
+{
+  "folders": [
+    { "name": "Root",          "path": "." },
+    { "name": "Backend",       "path": "backend" },
+    { "name": "Frontend",      "path": "frontend" },
+    { "name": "Python Engine", "path": "python-engine" },
+    { "name": "Database",      "path": "database" }
+  ],
+  "settings": {
+    "java.configuration.updateBuildConfiguration": "automatic",
+    "editor.formatOnSave": true,
+    "editor.tabSize": 2,
+    "[java]": { "editor.tabSize": 4 },
+    "[python]": { "editor.tabSize": 4 },
+    "spring-boot.ls.problem.application-properties.UNKNOWN_PROPERTY_KEY": "IGNORE"
+  },
+  "extensions": {
+    "recommendations": [
+      "vscjava.vscode-java-pack",
+      "vmware.vscode-spring-boot",
+      "dbaeumer.vscode-eslint",
+      "esbenp.prettier-vscode",
+      "ms-python.python",
+      "cweijan.vscode-mysql-client2",
+      "bradlc.vscode-tailwindcss"
+    ]
+  },
+  "launch": {
+    "version": "0.2.0",
+    "configurations": [
+      {
+        "type": "java",
+        "name": "Spring Boot Backend",
+        "request": "launch",
+        "mainClass": "com.attendance.SmartAttendanceApplication",
+        "projectName": "smart-attendance-backend"
+      },
+      {
+        "type": "node",
+        "name": "React Frontend (Vite)",
+        "request": "launch",
+        "runtimeExecutable": "npm",
+        "runtimeArgs": ["run", "dev"],
+        "cwd": "${workspaceFolder}/frontend"
+      },
+      {
+        "type": "python",
+        "name": "Face Recognition Engine",
+        "request": "launch",
+        "program": "${workspaceFolder}/python-engine/face_engine.py",
+        "console": "integratedTerminal",
+        "cwd": "${workspaceFolder}/python-engine"
+      }
+    ],
+    "compounds": [
+      {
+        "name": "Full Stack (Backend + Frontend)",
+        "configurations": ["Spring Boot Backend", "React Frontend (Vite)"]
+      }
+    ]
+  }
+}
